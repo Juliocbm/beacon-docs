@@ -8,8 +8,14 @@
   <a href="https://www.npmjs.com/package/beacon-docs"><img src="https://img.shields.io/npm/dm/beacon-docs.svg?style=flat-square" alt="npm downloads"></a>
   <a href="https://github.com/Juliocbm/beacon-docs/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/beacon-docs.svg?style=flat-square" alt="MIT License"></a>
   <img src="https://img.shields.io/node/v/beacon-docs.svg?style=flat-square" alt="Node version">
-  <img src="https://img.shields.io/badge/tests-302%20passing-brightgreen?style=flat-square" alt="302 tests passing">
+  <a href="https://github.com/Juliocbm/beacon-docs/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/Juliocbm/beacon-docs/test.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
   <a href="https://github.com/sponsors/Juliocbm"><img src="https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub Sponsors"></a>
+</p>
+
+<p align="left">
+  <a href="https://beacon-docs.com">Website</a> ·
+  <a href="https://beacon-docs.com/install/">Docs</a> ·
+  <a href="https://github.com/Juliocbm/beacon-docs/blob/main/CHANGELOG.md">Changelog</a>
 </p>
 
 ---
