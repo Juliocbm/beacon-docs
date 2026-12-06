@@ -1,6 +1,6 @@
 ---
 title: infrastructure
-updated: 2026-05-24
+updated: 2026-12-06
 ---
 
 # Infrastructure topology — beacon-docs
@@ -49,15 +49,15 @@ controls it, and how to recover it.
               ┌─────────────────────┴───────────────────────────┐
               │   GitHub (Juliocbm/beacon-docs)                 │
               │   - Source code (CLI + Astro site under site/)  │
-              │   - GitHub Actions: test.yml, docs-lint.yml     │
+              │   - GitHub Actions: test, docs-lint, publish    │
               │   - Releases (v0.1.0, ...)                      │
               │   - Tags (w1/w2/w3/w4-complete, v0.1.0)         │
               └─────────────────────────────────────────────────┘
 
               ┌─────────────────────────────────────────────────┐
               │   npm registry (beacon-docs)                    │
-              │   - Published manually with `npm publish`       │
-              │   - Currently requires GAT (bypass-2fa) OR TOTP │
+              │   - Published by publish.yml on each release    │
+              │   - Trusted publishing (OIDC), no token         │
               └─────────────────────────────────────────────────┘
 
               ┌─────────────────────────────────────────────────┐
@@ -191,7 +191,7 @@ these workflows).
 | **Maintainer** | `jcbautistam` |
 | **Current published version** | `0.1.0` |
 | **Release workflow** | See [release-process.guide.md](./release-process.guide.md) |
-| **Auth method** | Either TOTP (npm 2FA) OR Granular Access Token with bypass-2fa |
+| **Auth method** | Trusted publishing from `.github/workflows/publish.yml` (OIDC, no token; [ADR-014](../adr/ADR-014-npm-trusted-publishing.md)) |
 
 ---
 
@@ -282,12 +282,10 @@ npm run preview   # serves dist/ on localhost:4321
   refresh the Web Analytics dashboard
 - AdBlockers and uBlock Origin sometimes block the beacon. Normal.
 
-### `npm publish` fails with E403 / OTP error
+### The publish workflow fails
 
-- Likely 2FA enforcement. Either:
-  - Provide TOTP code: `npm publish --otp=XXXXXX`
-  - OR create a temporary GAT with bypass-2fa at npm settings, set as auth
-    token, then publish
+- See the troubleshooting section of [release-process.guide.md](./release-process.guide.md): usually the trusted
+  publisher on npmjs.com does not match the repository or workflow, or it expired before its first publish.
 
 ### Domain not resolving / DNS issues
 

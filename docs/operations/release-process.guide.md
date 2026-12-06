@@ -1,6 +1,6 @@
 ---
 title: Release process — beacon-docs
-updated: 2026-05-22
+updated: 2026-12-06
 ---
 
 # Release process — beacon-docs
@@ -14,6 +14,25 @@ After merging one or more feature branches or bug fixes to `main` and verifying 
 - The changes are documented in a `.changeset/*.md` file (created via `npx changeset`).
 
 Do not release from a branch. Always release from `main`.
+
+Publishing to npm is automated: creating the GitHub Release runs `.github/workflows/publish.yml`, which publishes
+with npm trusted publishing (no token) and adds provenance. See
+[ADR-014](../adr/ADR-014-npm-trusted-publishing.md).
+
+## One-time setup
+
+On [npmjs.com](https://www.npmjs.com/package/beacon-docs), open the package's **Settings → Trusted publishing**
+and add a GitHub Actions trusted publisher:
+
+- Organization or user: `Juliocbm`
+- Repository: `beacon-docs`
+- Workflow filename: `publish.yml`
+- Environment: leave empty
+- Allowed actions: include **npm publish**
+
+npm does not verify the configuration when you save it, and a new configuration must complete its first publish
+within 2 days or it expires. Create it right before the first automated release. After that release works,
+npm recommends **Settings → Publishing access → Require two-factor authentication and disallow tokens**.
 
 ## Steps
 
@@ -55,18 +74,10 @@ automatically.
 git tag vX.Y.Z
 ```
 
-Replace `X.Y.Z` with the version number from `package.json`.
+Replace `X.Y.Z` with the version number from `package.json`. The tag must be exactly
+`v` + that version: the publish workflow fails otherwise.
 
-### 6. Publish to npm
-
-```bash
-npm publish --access public
-```
-
-`prepublishOnly` in `package.json` runs `npm run build` before publishing. The `files` field
-in `package.json` ensures only `dist/`, `README.md`, and `LICENSE` are included in the tarball.
-
-### 7. Push to remote
+### 6. Push to remote
 
 ```bash
 git push origin main --tags
@@ -74,20 +85,37 @@ git push origin main --tags
 
 Push both the commit and the tag. The `--tags` flag is required to push the release tag.
 
-### 8. Create a GitHub Release
+### 7. Create the GitHub Release
 
-On GitHub, navigate to **Releases → Draft a new release**. Select the tag `vX.Y.Z`. Use the
-CHANGELOG entry as the release description. Attach no binaries for V1 (npm-only distribution).
+```bash
+gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <file with the CHANGELOG entry>
+```
+
+Or, on GitHub, **Releases → Draft a new release**, select the tag `vX.Y.Z` and use the CHANGELOG entry as the
+description. Attach no binaries (npm-only distribution).
+
+Publishing the release starts the **Publish to npm** workflow. It checks out the tag, checks that it matches
+`package.json`, runs `npm ci`, the typecheck and the tests, and runs `npm publish`. `prepublishOnly` builds
+`dist/`, and the `files` field limits the tarball to `dist/`, `README.md` and `LICENSE`.
+
+### 8. Check the publish
+
+Follow the run in **Actions → Publish to npm**. When it is green, the version appears on
+[npm](https://www.npmjs.com/package/beacon-docs) with a provenance badge.
+
+Releases tagged `claude-plugin-v*` belong to the Claude Code plugin and do not publish to npm.
 
 ## Troubleshooting
 
-**npm publish fails with 403 Forbidden:**
-You are not logged in or your npm token has expired. Run `npm login` and retry. If publishing
-from CI, check that the `NPM_TOKEN` secret is set and has publish scope.
+**The publish workflow fails with 401, 403 or `ENEEDAUTH`:**
+Check the trusted publisher on npmjs.com: user `Juliocbm`, repository `beacon-docs` and workflow
+`publish.yml` are case-sensitive and must be exact, **npm publish** must be among its allowed actions, and
+`repository.url` in `package.json` must still point to `github.com/Juliocbm/beacon-docs`. A configuration that
+did not publish within 2 days of being created has expired: delete it and create it again.
 
-**Dirty working tree error:**
-Running `npm publish` with uncommitted changes fails the `prepublishOnly` build check. Commit
-or stash all changes before publishing.
+**The publish failed and must be retried:**
+Fix the cause on `main`, then run **Actions → Publish to npm → Run workflow** with the tag (`vX.Y.Z`). If the fix
+changes the published code, release a new patch version instead.
 
 **Version conflict — version already exists on npm:**
 You cannot publish the same version twice. If the version was published in error, deprecate it
