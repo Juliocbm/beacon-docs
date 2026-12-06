@@ -30,7 +30,9 @@ export const rule: Rule = {
         });
         continue;
       }
-      const actual = await fs.readFile(file, "utf8");
+      // Line endings are not content: Git for Windows checks files out with CRLF
+      // (core.autocrlf=true), while the generators always emit LF.
+      const actual = (await fs.readFile(file, "utf8")).replace(/\r\n/g, "\n");
       const expected = c.render();
       if (actual !== expected) {
         findings.push({

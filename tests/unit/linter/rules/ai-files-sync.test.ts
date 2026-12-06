@@ -41,4 +41,30 @@ describe("ai-files-sync rule", () => {
     expect(findings.length).toBeGreaterThan(0);
     expect(findings[0]!.severity).toBe("error");
   });
+
+  // Git for Windows checks out text files with CRLF by default (core.autocrlf=true).
+  it("passes when CLAUDE.md only differs in CRLF line endings", async () => {
+    const claudePath = path.join(tmp, "CLAUDE.md");
+    const generated = await fs.readFile(claudePath, "utf8");
+    await fs.writeFile(claudePath, generated.replace(/\n/g, "\r\n"));
+    const findings = await rule.check({
+      root: tmp,
+      config: await fs.readJson(path.join(tmp, "docs", "_meta", "beacon.config.json")),
+      files: [],
+    });
+    expect(findings).toEqual([]);
+  });
+
+  it("errors when a CRLF CLAUDE.md was edited by hand", async () => {
+    const claudePath = path.join(tmp, "CLAUDE.md");
+    const generated = await fs.readFile(claudePath, "utf8");
+    await fs.writeFile(claudePath, (generated + "manually edited\n").replace(/\n/g, "\r\n"));
+    const findings = await rule.check({
+      root: tmp,
+      config: await fs.readJson(path.join(tmp, "docs", "_meta", "beacon.config.json")),
+      files: [],
+    });
+    expect(findings.length).toBeGreaterThan(0);
+    expect(findings[0]!.severity).toBe("error");
+  });
 });
