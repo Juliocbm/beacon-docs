@@ -9,6 +9,7 @@
   <a href="https://github.com/Juliocbm/beacon-docs/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/beacon-docs.svg?style=flat-square" alt="MIT License"></a>
   <img src="https://img.shields.io/node/v/beacon-docs.svg?style=flat-square" alt="Node version">
   <img src="https://img.shields.io/badge/tests-302%20passing-brightgreen?style=flat-square" alt="302 tests passing">
+  <a href="https://github.com/sponsors/Juliocbm"><img src="https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub Sponsors"></a>
 </p>
 
 ---
@@ -517,6 +518,12 @@ A: Not in v1. The 11 lint rules are fixed by design (consistency beats configura
 
 **Q: What if my project doesn't fit any of the 7 types?**
 A: Use `--type=custom` — starts with no categories enabled, you opt into exactly what you need.
+
+---
+
+## Support Beacon
+
+Beacon is free. If it saves you time, you can support it on [GitHub Sponsors](https://github.com/sponsors/Juliocbm).
 
 ---
 
