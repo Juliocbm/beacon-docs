@@ -10,6 +10,11 @@ const docsBase = base || "";
 const installCmd = "npx beacon-docs init";
 const version = beaconPkg.version;
 const versionHref = `https://github.com/Juliocbm/beacon-docs/releases/tag/v${version}`;
+
+const pageTitle = "Beacon — Trail markers for AI-collaborative codebases";
+const pageDescription = "Opinionated documentation convention + CLI that scaffolds the structure, generates per-vendor AI rule files (Claude, Cursor, Codex, Gemini), and lints the result. Now with plugin system and behavioral AI rules.";
+const pageUrl = new URL(`${base}/`, Astro.site).href;
+const ogImage = new URL(`${base}/og-image.png`, Astro.site).href;
 ---
 
 <!DOCTYPE html>
@@ -17,8 +22,18 @@ const versionHref = `https://github.com/Juliocbm/beacon-docs/releases/tag/v${ver
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Opinionated documentation convention + CLI that scaffolds the structure, generates per-vendor AI rule files (Claude, Cursor, Codex, Gemini), and lints the result. Now with plugin system and behavioral AI rules." />
-  <title>Beacon — Trail markers for AI-collaborative codebases</title>
+  <meta name="description" content={pageDescription} />
+  <title>{pageTitle}</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:site_name" content="Beacon" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Beacon — Trail markers for AI-collaborative codebases. npx beacon-docs init" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

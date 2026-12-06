@@ -23,6 +23,17 @@ export default defineConfig({
       lastUpdated: true,
       head: [
         {
+          tag: "meta",
+          attrs: { property: "og:image", content: "https://beacon-docs.com/og-image.png" },
+        },
+        {
+          tag: "meta",
+          attrs: {
+            property: "og:image:alt",
+            content: "Beacon — Trail markers for AI-collaborative codebases. npx beacon-docs init",
+          },
+        },
+        {
           tag: "script",
           attrs: {
             defer: true,
