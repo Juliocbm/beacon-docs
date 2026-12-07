@@ -1,5 +1,13 @@
 # beacon-docs
 
+## 0.4.2
+
+### Patch Changes
+
+- **`beacon lint` no longer reports false `ai-files-sync` errors on Windows.** Git for Windows checks files out with CRLF line endings by default, and the rule compared the generated AI files byte for byte against the LF output of the generators. Line endings are now ignored in that comparison; real edits are still caught.
+- Add `funding` metadata so `npm fund` points to GitHub Sponsors.
+- First release published from GitHub Actions with npm trusted publishing, so the package carries a provenance attestation that links it to its source commit and workflow run.
+
 ## Companion plugin 0.2.0 — 2026-05-26
 
 **Claude Code companion plugin (`claude-plugin/`) ships its first feature release.** Independent of the CLI version. Install in two commands (no clone required):
@@ -13,7 +21,7 @@ claude plugin install beacon@beacon-docs-plugins
 
 All 6 skills now have empirically validated bodies (previous 0.1.x releases were scaffolding):
 
-- **`beacon-workflow`** *(always-available)* — bridges conversational signals to `beacon new` / `beacon archive` / `beacon doctor`. Five bridge patterns: direct file-write requests, scope deferrals, post-release retrospectives, advisory mode without Beacon, and CLI-fail fallback (creates docs manually following convention if `beacon` is unavailable).
+- **`beacon-workflow`** _(always-available)_ — bridges conversational signals to `beacon new` / `beacon archive` / `beacon doctor`. Five bridge patterns: direct file-write requests, scope deferrals, post-release retrospectives, advisory mode without Beacon, and CLI-fail fallback (creates docs manually following convention if `beacon` is unavailable).
 - **`/beacon:beacon-init`** — 5-mode state machine (already-initialized / empty-fresh / signals-no-docs / existing-non-beacon / monorepo). Project type can be inferred; add-ons always require user input.
 - **`/beacon:beacon-new <description>`** — natural language → `beacon new <type> <slug>`. Path-mode handling explicitly asks before transforming literal user paths (Pattern 1 — prevents silent suffix renaming).
 - **`/beacon:beacon-doctor`** — runs `beacon doctor --json`, parses findings, proposes informed actions per finding (reads context first), three-path `--force` consent protocol (force / address first / cancel) with explicit prohibition against silently checking off TODOs to bypass safety.
