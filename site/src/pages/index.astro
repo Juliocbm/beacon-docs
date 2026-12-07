@@ -10,6 +10,9 @@ const docsBase = base || "";
 const installCmd = "npx beacon-docs init";
 const version = beaconPkg.version;
 const versionHref = `https://github.com/Juliocbm/beacon-docs/releases/tag/v${version}`;
+const npmUrl = "https://www.npmjs.com/package/beacon-docs";
+const sponsorsUrl = "https://github.com/sponsors/Juliocbm";
+const kofiUrl = "https://ko-fi.com/juliocbm";
 
 const pageTitle = "Beacon — Trail markers for AI-collaborative codebases";
 const pageDescription = "Opinionated documentation convention + CLI that scaffolds the structure, generates per-vendor AI rule files (Claude, Cursor, Codex, Gemini), and lints the result. Now with plugin system and behavioral AI rules.";
@@ -818,6 +821,21 @@ jobs:
         GitHub →
       </a>
     </div>
+
+    <div class="cta-links">
+      <p>
+        <span class="cta-links-label">Get Beacon</span>
+        <a href={npmUrl} target="_blank" rel="noopener">npm</a>
+        <span class="footer-sep">·</span>
+        <a href="#claude-code">Claude Code plugin</a>
+      </p>
+      <p>
+        <span class="cta-links-label">Support it</span>
+        <a href={sponsorsUrl} target="_blank" rel="noopener">GitHub Sponsors</a>
+        <span class="footer-sep">·</span>
+        <a href={kofiUrl} target="_blank" rel="noopener">Ko-fi</a>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -831,13 +849,15 @@ jobs:
       <span class="footer-sep">·</span>
       <a href={versionHref} target="_blank" rel="noopener"><code style="font-family:var(--mono);font-size:0.8em">v{version}</code></a>
       <span class="footer-sep">·</span>
-      <a href="https://www.npmjs.com/package/beacon-docs" target="_blank" rel="noopener">npm</a>
+      <a href={npmUrl} target="_blank" rel="noopener">npm</a>
       <span class="footer-sep">·</span>
       <a href="https://github.com/Juliocbm/beacon-docs/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
       <span class="footer-sep">·</span>
       <a href="https://github.com/Juliocbm/beacon-docs" target="_blank" rel="noopener">GitHub</a>
       <span class="footer-sep">·</span>
-      <a href="https://github.com/sponsors/Juliocbm" target="_blank" rel="noopener">Sponsor</a>
+      <a href={sponsorsUrl} target="_blank" rel="noopener">Sponsor</a>
+      <span class="footer-sep">·</span>
+      <a href={kofiUrl} target="_blank" rel="noopener">Ko-fi</a>
     </div>
   </div>
 </footer>
