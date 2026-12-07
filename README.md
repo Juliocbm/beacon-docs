@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/node/v/beacon-docs.svg?style=flat-square" alt="Node version">
   <a href="https://github.com/Juliocbm/beacon-docs/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/Juliocbm/beacon-docs/test.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
   <a href="https://github.com/sponsors/Juliocbm"><img src="https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub Sponsors"></a>
+  <a href="https://ko-fi.com/juliocbm"><img src="https://img.shields.io/badge/Ko--fi-support-ff5e5b?style=flat-square&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
 </p>
 
 <p align="left">
@@ -529,7 +530,7 @@ A: Use `--type=custom` — starts with no categories enabled, you opt into exact
 
 ## Support Beacon
 
-Beacon is free. If it saves you time, you can support it on [GitHub Sponsors](https://github.com/sponsors/Juliocbm).
+Beacon is free. If it saves you time, you can support it on [GitHub Sponsors](https://github.com/sponsors/Juliocbm) or [Ko-fi](https://ko-fi.com/juliocbm).
 
 ---
 

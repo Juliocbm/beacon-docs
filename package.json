@@ -43,10 +43,16 @@
     "url": "https://github.com/Juliocbm/beacon-docs/issues"
   },
   "homepage": "https://github.com/Juliocbm/beacon-docs#readme",
-  "funding": {
-    "type": "github",
-    "url": "https://github.com/sponsors/Juliocbm"
-  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/Juliocbm"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/juliocbm"
+    }
+  ],
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
     "@types/ejs": "^3.1.5",
